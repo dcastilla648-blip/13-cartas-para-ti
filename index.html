@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13 cartas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- BIENVENIDA -->
+        <section class="bienvenida">
+
+            <header>
+                <h1>13 cartas</h1>
+            </header>
+
+            <p>Una pequeña historia que comienza en Navidad...</p>
+
+            <h2>Hola, Samanta.</h2>
+
+            <p>
+                Hay palabras que merecen más de un día para ser leídas.
+                Por eso preparé algo especial para ti.
+            </p>
+
+            <p class="firma">Con cariño, Batman 🦇</p>
+
+            <button id="comenzar">
+                Descubrir las estrellas ✨
+            </button>
+
+        </section>
+
+
+        <!-- CONSTELACIÓN -->
+        <section id="constelacion">
+
+            
+
+<h2>Nuestra constelación de trece estrellas</h2>
+
+<p>Una estrella nueva te espera cada día.</p>
+
+<div class="mensaje-musical">
+    <h3>✨ Una melodía para cada estrella ✨</h3>
+
+    <p>
+        Cada estrella guarda una historia,
+        y cada historia tiene su propia melodía.
+    </p>
+
+    <p>
+        Te invito a descubrirlas y escuchar cada canción
+        mientras lees estas pequeñas cartas.
+    </p>
+
+    <span>Hay recuerdos que también se escuchan. ♫</span>
+</div>
+<div class="progreso-estrellas">
+    <h3>✦ Estrellas descubiertas</h3>
+
+    <p>
+        <span id="estrellas-descubiertas">0</span> / 13
+    </p>
+
+    <small>Tu recorrido por nuestra constelación</small>
+</div>
+
+            <div id="contenedor-estrellas">
+
+                <svg class="lineas-constelacion"
+                     viewBox="0 0 1000 600"
+                     preserveAspectRatio="none">
+
+                    <path d="M100 108
+                             L240 198
+                             L390 96
+                             L540 204
+                             L700 108
+                             L870 204
+                             L780 342
+                             L610 282
+                             L460 396
+                             L290 324
+                             L130 456
+                             L340 528
+                             L570 504"/>
+
+                </svg>
+
+               <!-- LAS 13 ESTRELLAS -->
+
+<button class="estrella" data-fecha="2026-12-25" style="left:10%; top:18%">
+    ✦
+    <span class="fecha-estrella">25 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2026-12-26" style="left:24%; top:33%">
+    ✦
+    <span class="fecha-estrella">26 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2026-12-27" style="left:39%; top:16%">
+    ✦
+    <span class="fecha-estrella">27 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2026-12-28" style="left:54%; top:34%">
+    ✦
+    <span class="fecha-estrella">28 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2026-12-29" style="left:70%; top:18%">
+    ✦
+    <span class="fecha-estrella">29 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2026-12-30" style="left:87%; top:34%">
+    ✦
+    <span class="fecha-estrella">30 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2026-12-31" style="left:78%; top:57%">
+    ✦
+    <span class="fecha-estrella">31 DIC</span>
+</button>
+
+<button class="estrella" data-fecha="2027-01-01" style="left:61%; top:47%">
+    ✦
+    <span class="fecha-estrella">1 ENE</span>
+</button>
+
+<button class="estrella" data-fecha="2027-01-02" style="left:46%; top:66%">
+    ✦
+    <span class="fecha-estrella">2 ENE</span>
+</button>
+
+<button class="estrella" data-fecha="2027-01-03" style="left:29%; top:54%">
+    ✦
+    <span class="fecha-estrella">3 ENE</span>
+</button>
+
+<button class="estrella" data-fecha="2027-01-04" style="left:13%; top:76%">
+    ✦
+    <span class="fecha-estrella">4 ENE</span>
+</button>
+
+<button class="estrella" data-fecha="2027-01-05" style="left:34%; top:88%">
+    ✦
+    <span class="fecha-estrella">5 ENE</span>
+</button>
+
+<button class="estrella" data-fecha="2027-01-06" style="left:57%; top:84%">
+    ✦
+    <span class="fecha-estrella">6 ENE</span>
+</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+
+    <!-- CONTROLADOR UNIVERSAL DE MÚSICA -->
+    <div class="controlador-musica">
+        <button type="button" id="control-musica" aria-label="Pausar música">
+            <span id="icono-musica">⏸</span>
+        </button>
+
+        <button type="button" id="silenciar-musica" aria-label="Silenciar música">
+            <span id="icono-volumen">🔊</span>
+        </button>
+    </div>
+
+
+    <!-- VENTANA DE CARTAS -->
+    <div id="ventana-carta" class="fondo-modal">
+
+        <!-- INFORMACIÓN DE CARTA BLOQUEADA -->
+        <div class="tarjeta-modal">
+
+            <p id="fecha-carta" class="fecha-modal">
+                25 DE DICIEMBRE
+            </p>
+
+            <h2 id="titulo-carta">
+                Una carta te espera
+            </h2>
+
+            <p id="frase-carta" class="frase-modal">
+                Cada estrella guarda una pequeña sorpresa.
+            </p>
+
+            <!-- CONTADOR -->
+            <div id="zona-contador">
+
+                <p class="mensaje-contador">
+                    Esta carta todavía guarda su secreto...
+                </p>
+
+                <div id="contador">
+
+                    <div>
+                        <span id="dias">00</span>
+                        <small>DÍAS</small>
+                    </div>
+
+                    <div>
+                        <span id="horas">00</span>
+                        <small>HORAS</small>
+                    </div>
+
+                    <div>
+                        <span id="minutos">00</span>
+                        <small>MINUTOS</small>
+                    </div>
+
+                    <div>
+                        <span id="segundos">00</span>
+                        <small>SEGUNDOS</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button id="abrir-carta" class="boton-abrir" hidden>
+                Abrir mi carta ✨
+            </button>
+
+        </div>
+
+
+        <!-- BOTÓN CERRAR -->
+        <button id="cerrar-modal" class="cerrar-modal">×</button>
+
+
+        <!-- EXPERIENCIA DEL SOBRE Y PAPEL -->
+        <div id="experiencia-sobre" hidden>
+
+            <div id="sobre">
+
+                <div class="cuerpo-sobre"></div>
+
+                <p class="instruccion-sobre">
+                    Desliza la solapa hacia arriba ✨
+                </p>
+
+                <div class="solapa" id="solapa"></div>
+
+                <div class="sello" id="sello">✦</div>
+
+            </div>
+
+
+            <!-- PAPEL DE LA CARTA -->
+            <div class="carta-papel" id="carta-papel">
+
+                <div class="encabezado-carta">
+                    <span class="numero-carta">CARTA N.º 01</span>
+                    <span class="adorno-carta">✦</span>
+                </div>
+
+                <div class="contenido-carta">
+
+                    <p class="saludo-carta">Para Samanta:</p>
+
+                    <h2 id="titulo-contenido">
+                        Una pequeña sorpresa para ti
+                    </h2>
+
+                    <p id="texto-contenido"></p>
+
+                </div>
+
+                <div class="pie-carta">
+                    Con mucho cariño,
+                    <strong>Batman. 🦇</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<audio id="musica-fondo" loop>
+    <source src="feliz-navidad-jose-feliciano.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musica-carta"></audio>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
