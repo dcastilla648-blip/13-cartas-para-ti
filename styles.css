@@ -1,0 +1,1436 @@
+/* =====================================
+   1. CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    color: #F7EEDB;
+
+    background:
+        radial-gradient(circle at 20% 20%, #17244C, transparent 35%),
+        radial-gradient(circle at 80% 70%, #25164A, transparent 40%),
+        #070B20;
+}
+
+
+/* =====================================
+   2. FONDO DE ESTRELLAS
+===================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #FFFFFF 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #FFFFFF 50%, transparent),
+        radial-gradient(2px 2px at 40% 80%, #FFFFFF 50%, transparent),
+        radial-gradient(2px 2px at 90% 65%, #FFFFFF 50%, transparent);
+
+    background-size: 250px 250px;
+    opacity: 0.65;
+    z-index: -1;
+}
+
+
+/* =====================================
+   3. BIENVENIDA
+===================================== */
+
+.bienvenida {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center, #17244C, #070B20);
+
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.bienvenida header {
+    width: 100%;
+    text-align: center;
+}
+
+.bienvenida h1 {
+    color: #D9AE58;
+    font-size: clamp(40px, 7vw, 65px);
+    margin-bottom: 20px;
+}
+
+.bienvenida h2 {
+    color: #F7D8E8;
+    font-size: 30px;
+    margin: 30px 0 15px;
+}
+
+.bienvenida p {
+    max-width: 550px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #E5DCEB;
+}
+
+.firma {
+    color: #E6007E !important;
+    font-style: italic;
+}
+
+#comenzar {
+    margin-top: 25px;
+    padding: 14px 28px;
+
+    border: 1px solid #D9AE58;
+    border-radius: 30px;
+
+    color: #FFFFFF;
+    background: #172B50;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#comenzar:hover {
+    background: #E6007E;
+    transform: translateY(-3px);
+}
+
+.bienvenida.desaparecer {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =====================================
+   4. CONSTELACIÓN
+===================================== */
+
+#constelacion {
+    position: relative;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#constelacion.mostrar-universo {
+    opacity: 1;
+    visibility: visible;
+}
+
+#constelacion h2 {
+    color: #D9AE58;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: clamp(22px, 4vw, 32px);
+}
+
+#constelacion > p {
+    color: #E5DCEB;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#contenedor-estrellas {
+    position: relative;
+    width: min(1000px, 100%);
+    height: min(600px, calc(100vh - 180px));
+    min-height: 340px;
+    margin: auto;
+}
+
+.lineas-constelacion {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.lineas-constelacion path {
+    fill: none;
+    stroke: #D9AE58;
+    stroke-width: 2;
+    stroke-dasharray: 5 9;
+    opacity: 0.55;
+}
+
+.estrella {
+    position: absolute;
+    transform: translate(-50%, -50%);
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #F5D78B;
+
+    font-size: 32px;
+    cursor: pointer;
+
+    text-shadow:
+        0 0 10px #F5D78B,
+        0 0 25px #D9AE58;
+
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.estrella:hover {
+    color: #E6007E;
+    transform: translate(-50%, -50%) scale(1.4);
+
+    text-shadow:
+        0 0 12px #E6007E,
+        0 0 30px #E6007E;
+}
+
+
+/* =====================================
+   5. VENTANA MODAL
+===================================== */
+
+.fondo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background: rgba(0, 0, 15, 0.82);
+
+    opacity: 0;
+    visibility: hidden;
+
+    overflow: visible;
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.fondo-modal.mostrar-modal {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tarjeta-modal {
+    position: relative;
+
+    width: min(560px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 65px 35px 45px;
+
+    text-align: center;
+    color: #624A2B;
+
+    background:
+        radial-gradient(circle at top, #FFF8E9, #F2E2C1);
+
+    border: 5px solid #D9AE58;
+    border-radius: 12px;
+
+    box-shadow: 0 0 35px #0009;
+
+    animation: aparecerTarjeta 0.5s ease;
+}
+
+.tarjeta-modal::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid #D9AE58;
+    pointer-events: none;
+}
+
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   6. BOTÓN CERRAR
+===================================== */
+
+.cerrar-modal {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    z-index: 100;
+
+    border: none;
+    background: transparent;
+
+    color: #D9AE58;
+    font-size: 30px;
+
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.cerrar-modal:hover {
+    color: #E6007E;
+}
+
+
+/* =====================================
+   7. INFORMACIÓN DE CARTAS BLOQUEADAS
+===================================== */
+
+.fecha-modal {
+    color: #987438;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+#titulo-carta {
+    font-size: clamp(25px, 5vw, 38px);
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.frase-modal {
+    color: #806C50;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.mensaje-contador {
+    margin-bottom: 20px;
+    color: #806C50;
+    font-style: italic;
+}
+
+
+/* =====================================
+   8. CONTADOR
+===================================== */
+
+#contador {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#contador div {
+    min-width: 65px;
+    padding: 12px 8px;
+
+    background: #172B50;
+    color: #FFFFFF;
+
+    border-radius: 8px;
+}
+
+#contador span {
+    display: block;
+    font-size: 25px;
+    color: #F5D78B;
+}
+
+#contador small {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   9. BOTÓN ABRIR CARTA
+===================================== */
+
+.boton-abrir {
+    padding: 12px 24px;
+
+    border: none;
+    border-radius: 25px;
+
+    color: #FFFFFF;
+    background: #172B50;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-abrir:hover {
+    background: #E6007E;
+    transform: scale(1.05);
+}
+
+
+/* =====================================
+   10. EXPERIENCIA DEL SOBRE
+===================================== */
+
+#experiencia-sobre {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+#sobre {
+    position: relative;
+
+    width: 260px;
+    height: 170px;
+
+    background: #172B50;
+    border-radius: 5px;
+
+    box-shadow: 0 12px 30px #0004;
+
+    perspective: 800px;
+    touch-action: pan-y;
+
+    z-index: 2;
+    pointer-events: auto;
+
+    opacity: 1;
+    transition: opacity 0.7s ease;
+}
+
+#sobre.desaparecer {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* CUERPO DEL SOBRE */
+
+.cuerpo-sobre {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #172B50,
+        #263D68
+    );
+
+    border-radius: 5px;
+    z-index: 2;
+}
+
+
+/* INSTRUCCIÓN */
+
+.instruccion-sobre {
+    position: absolute;
+    z-index: 3;
+
+    bottom: 18px;
+    left: 0;
+
+    width: 100%;
+    margin: 0;
+    padding: 0 8px;
+
+    color: #FFFFFF;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-align: center;
+
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#sobre.abierto .instruccion-sobre {
+    opacity: 0;
+}
+
+
+/* SOLAPA */
+
+.solapa {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    background: linear-gradient(
+        135deg,
+        #172B50 20%,
+        #E6007E 100%
+    );
+
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+
+    z-index: 4;
+
+    cursor: grab;
+    touch-action: none;
+}
+
+#sobre.abierto .solapa {
+    transform: rotateX(180deg);
+}
+
+
+/* SELLO */
+
+.sello {
+    position: absolute;
+
+    width: 42px;
+    height: 42px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: #D9AE58;
+    color: #E6007E;
+
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    line-height: 1;
+
+    z-index: 5;
+    box-shadow: 0 3px 10px #0005;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+}
+
+#sobre.abierto .sello {
+    opacity: 0;
+}
+
+
+/* =====================================
+   11. PAPEL DE LA CARTA
+===================================== */
+
+.carta-papel {
+    position: absolute;
+
+    width: 213px;
+    height: 135px;
+
+    left: 50%;
+    top: calc(50% + 10px);
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 12px;
+
+    background:
+        radial-gradient(circle at top left, #FFFDF5, transparent 55%),
+        linear-gradient(135deg, #FFF9E9, #F1DFC0);
+
+    border: 1px solid #D9AE58;
+    border-radius: 3px;
+
+    color: #80613B;
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+    box-shadow: 0 2px 8px #0003;
+
+    z-index: 1;
+
+    overflow: hidden;
+
+    transition:
+        transform 1s ease,
+        width 1s ease,
+        height 1s ease,
+        padding 1s ease,
+        border-radius 1s ease,
+        opacity 0.6s ease;
+}
+
+
+/* EL PAPEL SALE DEL SOBRE */
+
+#experiencia-sobre.papel-saliendo .carta-papel {
+    z-index: 6;
+    transform: translate(-50%, calc(-50% - 115px));
+}
+
+
+/* EL PAPEL SE EXPANDE */
+
+#experiencia-sobre.papel-expandido .carta-papel {
+    width: min(90vw, 850px);
+    height: 85vh;
+
+    left: 50%;
+    top: 50%;
+
+    padding: 45px 55px;
+
+    border-radius: 10px;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 10;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* CORRECCIÓN DEL DESPLAZAMIENTO */
+    pointer-events: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+
+    box-shadow:
+        0 20px 70px #0008,
+        inset 0 0 35px #D9AE5820;
+}
+
+
+/* =====================================
+   12. ENCABEZADO DE LA CARTA
+===================================== */
+
+.encabezado-carta {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #D9AE58;
+}
+
+.numero-carta {
+    color: #987438;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.adorno-carta {
+    color: #D9AE58;
+    font-size: 19px;
+}
+
+
+/* =====================================
+   13. CONTENIDO DE LA CARTA
+===================================== */
+
+.contenido-carta {
+    width: 100%;
+    max-width: 650px;
+
+    margin: auto;
+    padding: 30px 0;
+
+    text-align: left;
+}
+
+.saludo-carta {
+    color: #987438;
+    font-size: 20px;
+    font-style: italic;
+
+    margin-bottom: 25px;
+}
+
+#titulo-contenido {
+    color: #60472D;
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.3;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+#texto-contenido {
+    color: #624A35;
+    font-size: 18px;
+    line-height: 2;
+
+    white-space: pre-line;
+}
+
+
+/* =====================================
+   14. PIE DE LA CARTA
+===================================== */
+
+.pie-carta {
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #D9AE58;
+
+    color: #987438;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.firma-carta {
+    color: #E6007E;
+    font-size: 22px;
+}
+
+
+/* =====================================
+   15. RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .tarjeta-modal {
+        padding: 60px 22px 35px;
+    }
+
+    #contenedor-estrellas {
+        height: 55vw;
+        min-height: 280px;
+    }
+
+    #sobre {
+        width: 230px;
+        height: 150px;
+    }
+
+    #contador {
+        gap: 6px;
+    }
+
+    #contador div {
+        min-width: 58px;
+    }
+
+    .estrella {
+        font-size: 26px;
+    }
+
+    #experiencia-sobre.papel-expandido .carta-papel {
+        width: 94vw;
+        height: 88vh;
+        padding: 25px 22px;
+
+        pointer-events: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+    }
+
+    .saludo-carta {
+        font-size: 18px;
+    }
+
+    #texto-contenido {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .pie-carta {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================
+   16. NAVIDAD BAJO LAS ESTRELLAS
+===================================== */
+
+/* Nieve suave en todo el universo */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -100px 0 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 8% 12%, rgba(255,255,255,.8) 50%, transparent 60%),
+        radial-gradient(3px 3px at 23% 42%, rgba(255,255,255,.65) 50%, transparent 60%),
+        radial-gradient(2px 2px at 39% 18%, rgba(255,255,255,.8) 50%, transparent 60%),
+        radial-gradient(2px 2px at 57% 63%, rgba(255,255,255,.6) 50%, transparent 60%),
+        radial-gradient(3px 3px at 73% 31%, rgba(255,255,255,.7) 50%, transparent 60%),
+        radial-gradient(2px 2px at 91% 54%, rgba(255,255,255,.8) 50%, transparent 60%);
+
+    background-size: 310px 310px;
+    animation: nieveNavidad 20s linear infinite;
+    opacity: .42;
+}
+
+@keyframes nieveNavidad {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(130px); }
+}
+
+/* La constelación permanece sobre la nieve */
+#constelacion {
+    z-index: 2;
+}
+
+/* Guirnalda navideña superior */
+html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 11;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, transparent 0 65%, #476447 67% 72%, transparent 74%) center top / 180px 35px repeat-x,
+        radial-gradient(circle, #FFE7A0 0 3px, transparent 4px) 20px 24px / 85px 35px repeat-x,
+        radial-gradient(circle, #C84B50 0 3px, transparent 4px) 60px 30px / 170px 35px repeat-x;
+
+    opacity: .85;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.3));
+}
+
+/* Luces cálidas que brillan suavemente */
+html::after {
+    content: "";
+    position: fixed;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    z-index: 12;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle, #FFF3C4 0 2px, transparent 4px) 0 0 / 85px 20px repeat-x;
+
+    animation: lucesCalidas 3s ease-in-out infinite alternate;
+}
+
+@keyframes lucesCalidas {
+    from {
+        opacity: .35;
+        filter: drop-shadow(0 0 2px #F5D78B);
+    }
+    to {
+        opacity: .95;
+        filter: drop-shadow(0 0 8px #F5D78B);
+    }
+}
+
+/* Destellos navideños en la bienvenida */
+.bienvenida::before,
+.bienvenida::after {
+    content: "✦  ❄  ✦";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+
+    color: #F5D78B;
+    font-size: 20px;
+    letter-spacing: 10px;
+    opacity: .6;
+
+    text-shadow: 0 0 12px #D9AE58;
+    animation: destellosNavidad 4s ease-in-out infinite;
+}
+
+.bienvenida::before {
+    top: 75px;
+    left: 30px;
+}
+
+.bienvenida::after {
+    right: 30px;
+    bottom: 55px;
+    animation-delay: 2s;
+}
+
+.bienvenida > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes destellosNavidad {
+    0%, 100% { opacity: .3; }
+    50% { opacity: .85; }
+}
+
+/* Detalle festivo en las trece estrellas */
+.estrella {
+    text-shadow:
+        0 0 10px #F5D78B,
+        0 0 25px #D9AE58,
+        0 0 35px rgba(200, 65, 75, .15);
+}
+
+/* Pequeños destellos alrededor de la constelación */
+#constelacion::before {
+    content: "✧     ❄     ✧     ❄     ✧";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+
+    color: rgba(245, 215, 139, .55);
+    font-size: 17px;
+    letter-spacing: 18px;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Borde dorado con un toque navideño en las cartas */
+.carta-papel {
+    background:
+        radial-gradient(circle at top left, #FFFDF5, transparent 55%),
+        linear-gradient(135deg, #FFF9E9, #F1DFC0);
+}
+
+#experiencia-sobre.papel-expandido .carta-papel {
+    box-shadow:
+        0 20px 70px #0008,
+        inset 0 0 35px rgba(217,174,88,.12),
+        0 0 0 3px rgba(160, 55, 55, .08);
+}
+
+/* Copito discreto en el papel */
+.carta-papel::before {
+    content: "❄";
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    pointer-events: none;
+
+    color: rgba(170, 65, 65, .65);
+    font-size: 17px;
+}
+
+/* Un pequeño detalle rojo en el sello */
+.sello {
+    color: #FFF8E9;
+    text-shadow: 0 1px 2px rgba(90,55,15,.35);
+}
+
+/* Modal con un ambiente cálido */
+.tarjeta-modal {
+    box-shadow:
+        0 0 35px #0009,
+        0 0 18px rgba(217,174,88,.12);
+}
+
+/* Accesibilidad: respetar reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    body::after,
+    html::after,
+    .bienvenida::before,
+    .bienvenida::after {
+        animation: none;
+    }
+}
+
+/* Ajustes para celulares */
+@media (max-width: 600px) {
+    html::before {
+        height: 35px;
+        background-size:
+            140px 30px,
+            70px 30px,
+            140px 30px;
+    }
+
+    html::after {
+        top: 15px;
+        background-size: 70px 20px;
+    }
+
+    .bienvenida::before {
+        top: 55px;
+        left: 12px;
+        font-size: 15px;
+        letter-spacing: 5px;
+    }
+
+    .bienvenida::after {
+        right: 12px;
+        bottom: 25px;
+        font-size: 15px;
+        letter-spacing: 5px;
+    }
+
+    #constelacion::before {
+        top: 45px;
+        font-size: 13px;
+        letter-spacing: 8px;
+    }
+}
+/* ==========================================
+   TARJETA DEL VIDEO ORIGINAL
+========================================== */
+
+.tarjeta-video {
+    position: relative;
+    width: min(100%, 460px);
+    margin: 30px auto;
+    padding: 28px 22px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #172B50,
+        #263D68
+    );
+
+    border: 1px solid rgba(217, 174, 88, 0.65);
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18),
+        inset 0 0 20px rgba(217, 174, 88, 0.06);
+
+    overflow: hidden;
+}
+
+.video-icono {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #D9AE58;
+    border-radius: 50%;
+
+    color: #E8C477;
+    font-size: 20px;
+
+    padding-left: 3px;
+    box-sizing: border-box;
+}
+
+.tarjeta-video h3 {
+    margin: 0 0 12px;
+
+    color: #F4DDA9;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.tarjeta-video p {
+    margin: 0 0 22px;
+
+    color: #E8DDBF;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.enlace-video {
+    display: inline-block;
+
+    padding: 12px 22px;
+
+    background: #D9AE58;
+    color: #172B50;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.enlace-video:hover {
+    background: #F0CF85;
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(217, 174, 88, 0.25);
+}
+
+.enlace-video:focus-visible {
+    outline: 3px solid #F4DDA9;
+    outline-offset: 4px;
+}
+
+@media (max-width: 500px) {
+
+    .tarjeta-video {
+        padding: 23px 16px;
+        margin: 24px auto;
+    }
+
+    .tarjeta-video h3 {
+        font-size: 18px;
+    }
+
+}
+/* ==========================================
+   FECHAS DE LAS TRECE ESTRELLAS
+========================================== */
+
+.estrella {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.fecha-estrella {
+    position: absolute;
+    top: 37px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #E8C477;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px rgba(217, 174, 88, 0.45);
+
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.estrella:hover .fecha-estrella {
+    color: #F7D8E8;
+}
+
+@media (max-width: 600px) {
+
+    .fecha-estrella {
+        top: 32px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}
+/* ==========================================
+   ESTADOS VISUALES DE LAS ESTRELLAS
+========================================== */
+
+/* ESTRELLAS FUTURAS */
+
+.estrella-futura {
+    opacity: 0.4;
+    filter: saturate(0.65);
+}
+
+.estrella-futura:hover {
+    opacity: 0.75;
+    color: #F5D78B;
+}
+
+/* ESTRELLA DISPONIBLE HOY */
+
+.estrella-disponible {
+    opacity: 1;
+    color: #FFF1B8;
+
+    animation: estrellaDisponible 2s ease-in-out infinite;
+
+    z-index: 3;
+}
+
+.estrella-disponible .fecha-estrella {
+    color: #FFE6A0;
+}
+
+/* ESTRELLAS DE DÍAS ANTERIORES */
+
+.estrella-desbloqueada {
+    opacity: 0.85;
+    color: #D9AE58;
+}
+
+.estrella-desbloqueada .fecha-estrella {
+    color: #D9AE58;
+}
+
+/* ANIMACIÓN DE LA ESTRELLA DISPONIBLE */
+
+@keyframes estrellaDisponible {
+
+    0%, 100% {
+        text-shadow:
+            0 0 10px #F5D78B,
+            0 0 20px #D9AE58;
+    }
+
+    50% {
+        text-shadow:
+            0 0 18px #FFF1B8,
+            0 0 35px #D9AE58,
+            0 0 50px rgba(217, 174, 88, 0.5);
+    }
+
+}
+
+/* RESPETAR REDUCCIÓN DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .estrella-disponible {
+        animation: none;
+    }
+
+}
+/* ==========================================
+   ESTRELLAS CON CARTAS YA ABIERTAS
+========================================== */
+
+.estrella-abierta:not(.estrella-disponible) {
+    opacity: 1;
+    color: #FFE6A0;
+    filter: drop-shadow(0 0 8px rgba(217, 174, 88, 0.9));
+}
+
+.estrella-abierta:not(.estrella-disponible) .fecha-estrella {
+    color: #FFE6A0;
+    text-shadow: 0 0 8px rgba(255, 230, 160, 0.8);
+}
+/* ==========================================
+   CONTROLADOR DE MÚSICA
+========================================== */
+
+.controlador-musica {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    z-index: 10000;
+}
+.controlador-musica button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #D9AE58;
+    border-radius: 50%;
+    background: #172B50;
+    color: #D9AE58;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.controlador-musica button:hover {
+    background: #D9AE58;
+    color: #172B50;
+    transform: scale(1.08);
+}
+/* ==========================================
+   BRILLO DORADO SIN MOVER LAS ESTRELLAS
+========================================== */
+
+@keyframes brilloEstrella {
+
+    0%, 100% {
+        text-shadow:
+            0 0 5px rgba(217, 174, 88, 0.4),
+            0 0 10px rgba(217, 174, 88, 0.3);
+    }
+
+    50% {
+        text-shadow:
+            0 0 8px #D9AE58,
+            0 0 18px rgba(217, 174, 88, 0.8),
+            0 0 28px rgba(217, 174, 88, 0.5);
+    }
+
+}
+
+/* Aplicar brillo sin alterar posiciones */
+.estrella:not(.estrella-disponible) {
+    animation: brilloEstrella 3s ease-in-out infinite;
+}
+/* CONTADOR DE ESTRELLAS */
+
+/* ==========================================
+   CONTADOR DE ESTRELLAS
+========================================== */
+
+#constelacion .progreso-estrellas {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    right: auto;
+
+    width: 260px;
+    padding: 18px;
+
+    text-align: center;
+
+    background: rgba(23, 43, 80, 0.85);
+    border: 1px solid rgba(217, 174, 88, 0.45);
+    border-radius: 15px;
+
+    z-index: 5;
+}
+
+#constelacion .progreso-estrellas h3 {
+    color: #D9AE58;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+#constelacion .progreso-estrellas p {
+    color: white;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+#constelacion .progreso-estrellas small {
+    color: #D9AE58;
+    font-family: Georgia, serif;
+}
+/* MENSAJE MUSICAL - ESQUINA SUPERIOR DERECHA */
+
+#constelacion .mensaje-musical {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    left: auto;
+
+    width: 300px;
+    margin: 0;
+    padding: 18px;
+
+    box-sizing: border-box;
+    text-align: center;
+
+    background: rgba(23, 43, 80, 0.85);
+    border: 1px solid rgba(217, 174, 88, 0.45);
+    border-radius: 15px;
+
+    z-index: 5;
+}
+/* ==========================================
+   AJUSTES DE PANELES PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    #constelacion .progreso-estrellas,
+    #constelacion .mensaje-musical {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+
+        width: min(100%, 340px);
+        margin: 15px auto;
+    }
+
+    #contenedor-estrellas {
+        margin-top: 20px;
+    }
+
+}
