@@ -82,7 +82,7 @@ const cancionesCartas = {
 // true = permite probar todas las cartas.
 // false = respeta las fechas de desbloqueo.
 
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
 
 /* ==========================================
    REGISTRO DE CARTAS ABIERTAS
